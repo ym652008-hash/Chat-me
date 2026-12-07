@@ -525,7 +525,8 @@ fun ChatScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Teal)verticalAlignment = Alignment.CenterVertically
+                .background(Teal)
+                .padding(horizontal = 8.dp, vertical = 10.dp),verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onBack) {
                 Icon(
@@ -620,8 +621,7 @@ fun ChatScreen(
                                 RoundedCornerShape(
                                     topStart = 18.dp,
                                     topEnd = 18.dp,
-                                    bottomEnd = if (msg.mine) 4.dp else 18.dp,
-                .padding(horizontal = 8.dp, vertical = 10.dp),bottomStart = if (msg.mine) 18.dp else 4.dp
+                                    bottomEnd = if (msg.mine) 4.dp else 18.dp,bottomStart = if (msg.mine) 18.dp else 4.dp
                                 )
                             )
                             .background(if (msg.mine) Teal else Color.White)
