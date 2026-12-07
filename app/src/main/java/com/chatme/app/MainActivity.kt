@@ -87,7 +87,8 @@ class ChatController {
     var onStatus: ((String) -> Unit)? = null
 
     fun host(port: Int) {
-        stop()scope.launch {
+        stop()
+        scope.launch {
             try {
                 val server = ServerSocket(port)
                 serverSocket = server
@@ -95,8 +96,7 @@ class ChatController {
                 withContext(Dispatchers.Main) {
                     onStatus?.invoke("مستني حد يدخل على $ip:$port")
                 }
-                while (true) {
-                    val client = server.accept()
+                while (true) {val client = server.accept()
                     val writer = PrintWriter(client.getOutputStream(), true)
                     writers.add(writer)
                     withContext(Dispatchers.Main) {
@@ -176,7 +176,8 @@ class ChatController {
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent {MaterialTheme {
+        setContent {
+            MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFFF3F8F9)) {
                     ChatMeApp()
                 }
@@ -222,8 +223,7 @@ fun ChatMeApp() {
                 screen = "home"
             },
             onHost = { controller.host(8080) },
-            onJoin = { ip -> controller.join(ip, 8080) },
-            onSend = { text ->
+            onJoin = { ip -> controller.join(ip, 8080) },onSend = { text ->
                 messages.add(ChatMsg(text, true, nowTime()))
                 controller.send(text)
             }
@@ -265,7 +265,9 @@ fun HomeScreen(onHotspot: () -> Unit, onBluetooth: () -> Unit) {
             title = "بلوتوث",
             subtitle = "قريبًا في النسخة الجاية",
             onClick = onBluetooth
-        )Spacer(modifier = Modifier.weight(1f))
+        )
+
+        Spacer(modifier = Modifier.weight(1f))
         Text(
             text = "من تصميم يوسف محمود",
             fontSize = 12.sp,
@@ -348,12 +350,12 @@ fun ChatScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Button(onClick = onHost) {
-                    Text("أفتح النقطة")
+                Button(onClick = onHost) {Text("أفتح النقطة")
                 }
                 OutlinedTextField(
                     value = ip,
-                    onValueChange = { ip = it },label = { Text("IP") },
+                    onValueChange = { ip = it },
+                    label = { Text("IP") },
                     modifier = Modifier.weight(1f)
                 )
                 Button(onClick = { onJoin(ip) }) {
