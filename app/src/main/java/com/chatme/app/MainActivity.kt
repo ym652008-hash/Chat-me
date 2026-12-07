@@ -230,6 +230,8 @@ fun ChatMeApp() {val controller = remember { ChatController() }
                     screen = "chat"
                 },
                 onBluetooth = {
+                    ctx.startActivity(Intent(ctx, BluetoothChatActivity::class.java))
+                    
                     mode = "bluetooth"
                     screen = "chat"
                 }
