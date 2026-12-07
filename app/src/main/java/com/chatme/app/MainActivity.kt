@@ -225,15 +225,13 @@ fun ChatMeApp() {val controller = remember { ChatController() }
             HomeScreen(
                 userName = if (userName.isBlank()) "مستخدم Chat Me" else userName,
                 onRename = { showName = true },
-                onHotspot = {
-                    mode = "hotspot"
-                    screen = "chat"
+                onHotspot = 
                 },
                 onBluetooth = {
                     ctx.startActivity(Intent(ctx, BluetoothChatActivity::class.java))
                     
                     mode = "bluetooth"
-                    screen = "chat"
+                    screen = "home"
                 }
             )
         } else {
