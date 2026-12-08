@@ -445,16 +445,17 @@ fun HomeScreen(
             }
 
             Spacer(modifier = Modifier.weight(1f))
-            Text(
-                text = "من تصميم يوسف محمود",
-                fontSize = 12.sp,
-                color = Color(0xFF9DB2B4),
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 16.dp)
-            )
+            
         }
+        Text(
+            text = "من تصميم يوسف محمود",
+            fontSize = 12.sp,
+            color = Color(0xFF9DB2B4),
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 16.dp)
+        )
     }
 }
 
