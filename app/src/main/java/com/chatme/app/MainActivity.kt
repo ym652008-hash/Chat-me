@@ -221,6 +221,11 @@ fun ChatMeApp() {val controller = remember { ChatController() }
     controller.onStatus = { s -> status = s }
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+        androidx.activity.compose.BackHandler(enabled = screen == "chat") {
+                controller.stop()
+                status = ""
+                screen = "home"
+        }
         if (screen == "home") {
             HomeScreen(
                 userName = if (userName.isBlank()) "مستخدم Chat Me" else userName,
