@@ -161,7 +161,7 @@ class ChatController {
                         onMessage?.invoke(ChatMsg(line, false, nowTime()))
                     }
                     val payload = line
-                    writers.forEach { it.println(payload) }
+                    
                 }
             }
         } catch (_: Exception) {
